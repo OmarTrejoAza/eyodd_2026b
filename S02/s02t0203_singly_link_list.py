@@ -70,19 +70,35 @@ class SinglyLinkdList:
             self.size += 1
             return
 
-        #si llegamos a un posicion
-        #intermedia 
-        #🚩 TODO: Pendiente en terminar  🚩
+        #si llegamos a un posicion intermedia 
+        new_node.next = current
+        prev.next = new_node
+        self.size += 1
+
+    def print_list(self):
+        current = self.head
+        while current:
+            print (current.data)
+            current = current.next
 
 #1 Creo funcion principall
 def main():
     #Creando una istancia de una lista enlazada
     my_list = SinglyLinkdList()
     #Agregando elemento a la lista
-    my_list.appped(30) 
-    my_list.appped(59)
-    my_list.appped(80)
-    my_list.appped(100)
+    my_list.appped("Strong bread flour") 
+    my_list.appped("Fresh baker's yeast")
+    my_list.appped("Sugar")
+    my_list.appped("Eggs")
+
+    #Imprimiendo lista
+    my_list.print_list
+
+    print ("\n--- Insetando dato intermedio")
+
+    my_list.append_at_location("salt",2)
+
+    my_list.print_list()
 
     #Recorrer la lista
     for value in my_list.head.iter():

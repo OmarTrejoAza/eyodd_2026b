@@ -1,110 +1,101 @@
 #IMportando clase Node
 from s02t0201_Likend_List import Node
 
-#Creando la clase de una listaenlazada
-class SinglyLinkdList:
-    #Contructor 
-    def __int__(self):
+# Creando la clase de una lista enlazada
+
+class SinglyLinkList:
+    # constructor 
+    def __init__ (self):
         self.head = None
-        self.tail = None
+        self.tail= None
         self.size = 0
-    # Medo de insercion de Nnofdo en la lista
-    def append (self,data):
-        # Creo el nodo
+    # metodo de inserción de nodo en la lista 
+    def append(self, data):
+        # Creo el nodo cada q se insertA un dato
         new_node = Node(data)
 
-        # Si hay un Tail, el nuevo nodo
-        # Pasa a ser le nuevo Tail
+        # Si hay un tail, en nuevo nodo
+        #pasa a ser el nuevo teil
         if self.tail:
             self.tail.next = new_node
             self.tail = new_node
-
-        #Si no hay tail 
+        #
         else:
             self.tail = new_node
             self.head = new_node
+        # se incrementa size en 1
+        self.size += 1
 
-        #Se increnta  size en 1
-        self.size += 1 
-
-    #Isertando en posicion intermedia
-    # supangamos que la lista esta:
-    # [A -> B -> C]
-    # [0    1    2]
-    # size = 3
-    def append_at_location(self, data, index):
+    # insertando en posición intermedia 
+    def append_at_location(self,data, index):
         if index < 1 or index > self.size + 1:
             raise IndexError(f"Indice {index} fuera de rango")
 
-        #Crear un nuevo nodo 
+        #crear un nuevo nodo
         new_node = Node(data)
-
-        #Insetar al inicio
-        if  index == 1:
-            new_node.next = self.head
+        # insertar al inicio de la lista
+        if index == 1:
+            new_node = self.head
             self.head = new_node
             if self.tail == None:
                 self.tail = new_node
-            #Incremento el 1 el tamano
+            # aumenta en 1 el tamaño
             self.size += 1
-
-        #Creando cariables de control 
-        #para las inserciones intermedias
+        #creando variables de control 
+        # para las secciones intermedias
         current = self.head
         prev = None
         position = 1
 
-
-        # Traversal (Recorrido)
+        #traversal (recorrido)
         while current is not None and position < index:
-            prev = current 
+            prev = current
             current = current.next
             position += 1
-
-            #Lleganod a la posicion 
-            #EStoy al final?
-
+        #llegando a la posición
+        # Estoy al final ?
         if current is None:
-            prev.next = new_node
+            prev.nex = new_node
             self.tail = new_node
-            self.size += 1
+            self.size +1
             return
 
-        #si llegamos a un posicion intermedia 
-        new_node.next = current
-        prev.next = new_node
-        self.size += 1
+        
+        # Si llegamos a una posición 
+        #intermedia
 
+        new_node.next = current
+        prev.node = new_node
+        self.size += 1
+    # funcion de impresión
     def print_list(self):
         current = self.head
         while current:
-            print (current.data)
+            print(current.data)
             current = current.next
 
-#1 Creo funcion principall
+# 1 Creo funcion principal
 def main():
-    #Creando una istancia de una lista enlazada
-    my_list = SinglyLinkdList()
-    #Agregando elemento a la lista
-    my_list.appped("Strong bread flour") 
-    my_list.appped("Fresh baker's yeast")
-    my_list.appped("Sugar")
-    my_list.appped("Eggs")
+    # creando una instancia de una lista enlazada
+    my_list = SinglyLinkList()
+    
+    # agregar elemntos a la lista 
+    my_list.append("Strong bread flour")
+    my_list.append("Fresh baker's yeast")
+    my_list.append("sugar")
+    my_list.append("Eggs")
+    # recorrer la lista 
+    
+    #imprimiendo lista 
+    my_list.print_list()
 
-    #Imprimiendo lista
-    my_list.print_list
+    print("\n----Insertando dato intermedio---")
 
-    print ("\n--- Insetando dato intermedio")
-
-    my_list.append_at_location("salt",2)
+    my_list.append_at_location("salt", 2)
 
     my_list.print_list()
 
-    #Recorrer la lista
-    for value in my_list.head.iter():
-        print (f"{value},", end=" ")
-    print ()
 
-#Evaluoel valor de __name__
+# Evaluo el valor de __name__
 if __name__ == "__main__":
     main()
